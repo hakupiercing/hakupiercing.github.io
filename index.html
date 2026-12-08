@@ -246,6 +246,12 @@
   .btn-consulta{display:inline-flex;align-items:center;gap:8px;margin:4px 0 6px;padding:10px 16px;border:1px solid #25D366;color:var(--tinta);text-decoration:none;font-size:14px;border-radius:999px}
   .btn-consulta::before{content:"";width:10px;height:10px;border-radius:50%;background:#25D366}
   .btn-consulta:hover{background:rgba(37,211,102,.12)}
+  /* mini catalogo por piercing */
+  .joyas-tit{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);margin:20px 0 10px}
+  .joyas-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:14px}
+  .joyas-mini a{display:block;text-decoration:none;color:var(--tinta);text-align:center;font-size:12px;line-height:1.3;border:1px solid var(--linea);border-radius:10px;padding:8px 6px;background:rgba(255,255,255,.45)}
+  .joyas-mini a:hover{border-color:#25D366}
+  .joyas-mini img{width:100%;height:64px;object-fit:contain;margin-bottom:6px}
   /* preguntas */
   details{border-top:1px solid var(--linea);padding:16px 0;max-width:760px}
   details:last-of-type{border-bottom:1px solid var(--linea)}
@@ -369,9 +375,10 @@
         <p id="f-texto"></p>
         <ul class="datos">
           <li><span>Joya inicial</span><span id="f-joya"></span></li>
-          <li><span>Sensación</span><span id="f-dolor"></span></li>
         </ul>
         <p id="f-cuidado" style="color:var(--suave);font-size:15px"></p>
+        <p class="joyas-tit">Joyas para cuando cicatriza</p>
+        <div class="joyas-mini" id="f-joyas"></div>
         <a class="btn-consulta" id="f-wa" href="#" rel="noopener">Consultar por este piercing</a>
         <div class="chips" id="chips"></div>
         <p class="nota">Algunas perforaciones dependen de la forma de tu oreja; lo vemos juntos en el asesoramiento.</p>
@@ -397,9 +404,10 @@
         <ul class="datos">
           <li><span>Joya inicial</span><span id="n-joya"></span></li>
           <li><span>Cuando cicatriza</span><span id="n-despues"></span></li>
-          <li><span>Sensación</span><span id="n-dolor"></span></li>
         </ul>
         <p id="n-cuidado" style="color:var(--suave);font-size:15px"></p>
+        <p class="joyas-tit">Joyas para cuando cicatriza</p>
+        <div class="joyas-mini" id="n-joyas"></div>
         <a class="btn-consulta" id="n-wa" href="#" rel="noopener">Consultar por este piercing</a>
         <div class="chips" id="n-chips"></div>
         <p class="nota">Las líneas punteadas son combinaciones. Primero va siempre la joya pensada para tu cicatrización; el cambio de pieza lo hacemos cuando la perforación está sana.</p>
@@ -500,6 +508,37 @@
 <footer>Haku Bodypiercing · Ciudad Autónoma de Buenos Aires · Fotos de trabajos propios.</footer>
 
 <script>
+var NOMBRES={basico_labret_bola:"Labret con bola",basico_labret_disco:"Labret con disco",basico_banana_bolas:"Banana",basico_septum_clicker:"Clicker septum",basico_nariz_labret_strass:"Labret con strass",basico_argolla_nostril:"Argolla nostril",basico_septum_cristales:"Septum con cristales",basico_bridge_barbell:"Barbell bridge",top_cristal_redondo:"Top cristal",top_trinity:"Top trinity",top_estrella:"Top estrella",top_flor_cristales:"Top flor",top_corazon_cristal:"Top corazón",top_mariposa:"Top mariposa",top_luna:"Top luna",top_opalo:"Top ópalo",top_cluster_aurora:"Cluster aurora",top_daga:"Top daga",clicker_liso:"Clicker liso",clicker_frontal_cristales:"Clicker con cristales",clicker_doble_aro:"Clicker doble aro",clicker_corona:"Clicker corona",clicker_pinchos:"Clicker con pinchos",banana_cristales:"Banana con cristales",barra_industrial:"Barra industrial"};
+var JP={lobulo:["top_cristal_redondo","top_opalo","top_corazon_cristal","top_estrella","clicker_frontal_cristales","clicker_doble_aro"],
+ lobsup:["top_trinity","top_luna","top_estrella","top_cristal_redondo","clicker_liso"],
+ antitragus:["banana_cristales","top_cristal_redondo","top_opalo"],
+ tragus:["top_trinity","top_cristal_redondo","top_opalo","top_flor_cristales"],
+ conch:["top_cluster_aurora","top_flor_cristales","top_mariposa","top_opalo"],
+ snug:["banana_cristales","basico_banana_bolas"],
+ daith:["clicker_corona","clicker_liso","clicker_frontal_cristales"],
+ rook:["banana_cristales","basico_banana_bolas"],
+ flat:["top_mariposa","top_flor_cristales","top_estrella","top_cluster_aurora"],
+ forward:["top_trinity","top_cristal_redondo","top_opalo"],
+ helix:["top_estrella","top_cristal_redondo","clicker_liso","clicker_frontal_cristales"],
+ industrial:["barra_industrial"]};
+var JN={nostril:["basico_nariz_labret_strass","basico_argolla_nostril","top_cristal_redondo","top_opalo"],
+ high:["basico_nariz_labret_strass","top_cristal_redondo","top_trinity"],
+ septum:["basico_septum_clicker","basico_septum_cristales","clicker_corona"],
+ bridge:["basico_bridge_barbell"],
+ doble:["basico_nariz_labret_strass","basico_argolla_nostril","top_opalo"],
+ "nos-high":["basico_nariz_labret_strass","top_cristal_redondo","top_trinity"],
+ "nos-sep":["basico_nariz_labret_strass","basico_septum_clicker","basico_septum_cristales"]};
+function joyasMini(id, lista, pierc){
+  var c=document.getElementById(id); if(!c) return; c.innerHTML="";
+  lista.forEach(function(k){
+    var a=document.createElement("a"); a.rel="noopener";
+    a.href="https://wa.me/5492364604128?text="+encodeURIComponent("Hola Jere, quiero consultar por un piercing de "+pierc+", con "+NOMBRES[k]);
+    var im=document.createElement("img"); im.src=""+k+".webp"; im.alt=NOMBRES[k]; im.loading="lazy";
+    a.appendChild(im); a.appendChild(document.createTextNode(NOMBRES[k])); c.appendChild(a);
+  });
+}
+</script>
+<script>
 (function(){
   var C="Cartílago", L="Lóbulo";
   var P=[
@@ -547,7 +586,7 @@
     document.getElementById("f-zona").textContent=p.z;
     document.getElementById("f-texto").textContent=p.tx;
     document.getElementById("f-joya").textContent=p.j;
-    document.getElementById("f-dolor").textContent=p.d;
+    joyasMini("f-joyas", JP[p.id]||[], "oreja: "+p.n);
     document.getElementById("f-cuidado").textContent=p.c;
     document.getElementById("f-wa").href="https://wa.me/5492364604128?text="+encodeURIComponent("Hola Jere, quiero consultar por un piercing de oreja: "+p.n);
     [].forEach.call(document.querySelectorAll("[data-p]"),function(b){b.classList.toggle("on",b.getAttribute("data-p")===id)});
@@ -594,7 +633,7 @@
   function poner(f){
     document.getElementById("n-nombre").textContent=f.n; document.getElementById("n-zona").textContent=f.z;
     document.getElementById("n-texto").textContent=f.tx; document.getElementById("n-joya").textContent=f.j;
-    document.getElementById("n-despues").textContent=f.d2; document.getElementById("n-dolor").textContent=f.s;
+    document.getElementById("n-despues").textContent=f.d2; joyasMini("n-joyas", JN[f.id]||[], "nariz: "+f.n);
     document.getElementById("n-cuidado").textContent=f.c;
     document.getElementById("n-wa").href="https://wa.me/5492364604128?text="+encodeURIComponent("Hola Jere, quiero consultar por un piercing de nariz: "+f.n);
   }
