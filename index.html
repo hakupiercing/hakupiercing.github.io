@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haku Bodypiercing | Piercing y curso de bodypiercing en CABA</title>
+<meta name="description" content="Haku Bodypiercing: perforaciones solo con turno, con agujas americanas (sin catéter) y joyería de titanio y acero quirúrgico, en la Ciudad Autónoma de Buenos Aires. También dicto el Curso de Bodypiercing: clases a domicilio, presenciales y/o online.">
+<meta property="og:title" content="Haku Bodypiercing | Piercing y curso en CABA">
+<meta property="og:description" content="Perforaciones con turno, agujas americanas y joyería de titanio y acero. Curso de Bodypiercing a domicilio, presencial y/o online.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="portada.jpg?v=3">
+<meta name="theme-color" content="#f4f1ec">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Haku Bodypiercing",
+  "description": "Perforaciones con turno, con agujas americanas y joyería de titanio y acero quirúrgico. Curso de Bodypiercing a domicilio, presencial y/o online.",
+  "telephone": "+54 236 460-4128",
+  "image": "portada.jpg?v=3",
+  "sameAs": ["https://www.instagram.com/coppola.jeremias"],
+  "areaServed": {"@type": "Place", "name": "Ciudad Autónoma de Buenos Aires"}
+}
+</script>
+<style>
+  @font-face{font-family:"Gotica";src:url("PirataOne-Regular.ttf") format("truetype");font-display:swap}
+  :root{--fondo:#f4f1ec;--tinta:#161514;--suave:#6c6761;--linea:#d9d3ca;--blanco:#fff;--verde:#25D366;--acento:#2a8f86}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:17px;line-height:1.6}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  /* barra fina como la de Kala */
+  .barra{position:sticky;top:0;z-index:5;background:rgba(244,241,236,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+  .barra .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .marca{font-family:"Gotica",serif;font-size:30px;text-decoration:none;line-height:1}
+  nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;margin-left:22px;color:var(--suave)}
+  nav a:hover{color:var(--tinta)}
+  @media (max-width:820px){nav{display:none}}
+  /* portada */
+  .portada{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(calc(100vh - 58px),860px)}
+  .portada .foto{background:#111 url("portada.jpg?v=3") center/cover no-repeat;min-height:420px}
+  .portada .texto{display:flex;flex-direction:column;justify-content:center;padding:56px 7vw}
+  .pre{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);margin:0 0 14px}
+  h1{font-family:"Gotica",serif;font-weight:400;font-size:clamp(56px,8vw,104px);line-height:.95;margin:0 0 18px}
+  .lema{font-size:19px;max-width:440px;margin:0 0 28px}
+  .botones{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:14px 26px;text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--tinta)}
+  .btn-lleno{background:var(--tinta);color:var(--fondo)}
+  .btn-wa{background:var(--verde);border-color:var(--verde);color:#062b0f}
+  @media (max-width:820px){.portada{grid-template-columns:1fr}.portada .foto{min-height:min(62vh,520px)}.portada .texto{padding:40px 22px}}
+  /* secciones */
+  section{padding:84px 0;border-bottom:1px solid var(--linea)}
+  h2{font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin:0 0 6px;color:var(--suave)}
+  h3{font-family:"Gotica",serif;font-weight:400;font-size:clamp(36px,5vw,54px);line-height:1.05;margin:0 0 22px}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .par.inv .foto{order:2}
+  .par p{margin:0 0 14px;max-width:470px}
+  @media (max-width:820px){.par{grid-template-columns:1fr;gap:28px}.par.inv .foto{order:0}}
+  .lista-fina{list-style:none;padding:0;margin:18px 0 0;max-width:470px}
+  .lista-fina li{padding:12px 0;border-top:1px solid var(--linea)}
+  .lista-fina li:last-child{border-bottom:1px solid var(--linea)}
+  .lista-fina b{font-weight:600}
+  /* joyería */
+  .joyas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+  .joyas figure{margin:0}
+  .joyas img{aspect-ratio:4/5;object-fit:cover;width:100%;background:#111}
+  .joyas figcaption{padding-top:12px;font-size:15px}
+  .joyas figcaption small{display:block;color:var(--suave);font-size:13px;letter-spacing:.06em}
+  @media (max-width:820px){.joyas{grid-template-columns:1fr 1fr}}
+  /* perforaciones: dos columnas con líneas finas */
+  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:0 50px;margin-top:30px}
+  .menu h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;margin:18px 0 6px;color:var(--suave)}
+  .menu ul{list-style:none;margin:0;padding:0}
+  .menu li{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--linea)}
+  .menu li span{color:var(--suave);font-size:14px}
+  .nota{color:var(--suave);font-size:14px;margin-top:26px;max-width:680px}
+  @media (max-width:820px){.menu{grid-template-columns:1fr}}
+  /* trabajos */
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}
+  .galeria img{aspect-ratio:1;object-fit:cover;width:100%}
+  @media (max-width:820px){.galeria{grid-template-columns:repeat(2,1fr)}}
+  /* curso */
+  .curso{background:#0e0f10;color:#ecebe8;border-bottom:none}
+  .curso h2{color:#8bd3cb}
+  .curso .lista-fina li{border-color:#2b2d2f}
+  .curso .modos{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0 22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8bd3cb}
+  .temario{columns:2;column-gap:40px;padding:0;margin:20px 0 0;list-style:none}
+  .temario li{break-inside:avoid;padding:10px 0;border-top:1px solid #2b2d2f;font-family:"Gotica",serif;font-size:22px}
+  .curso .btn{border-color:#ecebe8}
+  @media (max-width:820px){.temario{columns:1}}
+  /* mapa de la oreja */
+  .mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:34px}
+  .oreja{position:relative;max-width:560px;width:100%}
+  .oreja img{width:100%;height:auto;display:block}
+  .oreja svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .oreja svg g{opacity:0;transition:opacity .3s}
+  .oreja svg line{stroke:#d9dde0;stroke-width:9;stroke-linecap:round}
+  .oreja svg circle{fill:#eef1f3;stroke:#8a9096;stroke-width:3}
+  .oreja svg g.on{opacity:1}
+  .punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent}
+  .punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(22,21,20,.55),0 2px 6px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+  .punto::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:latido 2.4s infinite}
+  .punto:hover::before,.punto.on::before{background:var(--acento);transform:scale(1.25)}
+  .punto.on::after{border-color:var(--acento)}
+  @keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+  .ficha h4{font-family:"Gotica",serif;font-weight:400;font-size:clamp(38px,4.6vw,52px);line-height:1;margin:0 0 6px}
+  .ficha .zona{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);margin:0 0 18px}
+  .ficha p{margin:0 0 18px}
+  .datos{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid var(--linea)}
+  .datos li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--linea);font-size:15px}
+  .datos li span:first-child{color:var(--suave)}
+  .datos li span:last-child{text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips button{font:inherit;font-size:13px;letter-spacing:.06em;padding:7px 13px;border:1px solid var(--linea);background:transparent;color:var(--tinta);cursor:pointer;border-radius:999px}
+  .chips button.on{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+  @media (max-width:820px){.mapa{grid-template-columns:1fr;gap:28px}.oreja{margin:0 auto}}
+  /* catalogo */
+  .intro-cat{max-width:640px;color:var(--suave);margin:0 0 8px}
+  .sub-cat{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--suave);margin:46px 0 18px;padding-top:14px;border-top:1px solid var(--linea)}
+  .cat{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px}
+  .cat figure,.orejas-sil figure,.materiales figure{margin:0;text-align:center}
+  .cat img{width:100%;height:170px;object-fit:contain}
+  .cat figcaption,.orejas-sil figcaption,.materiales figcaption{font-size:14px;margin-top:10px}
+  .orejas-sil{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+  .orejas-sil img{width:100%;height:300px;object-fit:contain}
+  .materiales{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .materiales img{width:100%;height:130px;object-fit:contain}
+  .materiales figcaption{font-size:12px;color:var(--suave)}
+  @media (max-width:820px){.cat{grid-template-columns:repeat(2,1fr);gap:26px 16px}.cat img{height:130px}
+    .orejas-sil{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.orejas-sil figure{flex:0 0 62%;scroll-snap-align:center}.orejas-sil img{height:280px}}
+  /* preguntas */
+  details{border-top:1px solid var(--linea);padding:16px 0;max-width:760px}
+  details:last-of-type{border-bottom:1px solid var(--linea)}
+  summary{cursor:pointer;font-weight:600;list-style:none}
+  summary::after{content:"+";float:right;color:var(--suave)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--suave)}
+  /* cierre */
+  .cierre{text-align:center;padding:90px 0;border-bottom:none}
+  .cierre h3{margin-bottom:10px}
+  .cierre p{color:var(--suave);margin:0 0 26px}
+  .cierre .botones{justify-content:center}
+  footer{text-align:center;font-size:13px;color:var(--suave);padding:26px 22px 40px;border-top:1px solid var(--linea)}
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Haku</a>
+    <nav>
+      <a href="#experiencia">Experiencia</a><a href="#seguridad">Seguridad</a><a href="#joyeria">Joyería</a><a href="#oreja">Oreja</a><a href="#perforaciones">Perforaciones</a><a href="#trabajos">Mi trabajo</a><a href="#curso">Curso</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</div>
+
+<header class="portada" id="inicio">
+  <div class="foto" role="img" aria-label="Oreja con varias perforaciones hechas por Haku"></div>
+  <div class="texto">
+    <p class="pre">Bodypiercing · Ciudad Autónoma de Buenos Aires</p>
+    <h1>Haku<br>Bodypiercing</h1>
+    <p class="lema">Perforaciones solo con turno, con agujas americanas, joyería de titanio y acero quirúrgico.</p>
+    <div class="botones">
+      <a class="btn btn-wa" href="https://wa.me/5492364604128?text=Hola%20Jere%2C%20quiero%20consultar%20por%20un%20piercing" rel="noopener">Pedí tu turno</a>
+      <a class="btn" href="#curso">Curso de bodypiercing</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="experiencia">
+  <div class="wrap par">
+    <img class="foto" src="experiencia.jpg?v=3" alt="Perforaciones de oreja con joyería fina" loading="lazy" width="1100" height="1100">
+    <div>
+      <h2>La experiencia</h2>
+      <h3>Solo con turno, sin apuro</h3>
+      <p>Cada perforación arranca con un asesoramiento: miramos juntos tu anatomía, elegimos la ubicación y la joya que mejor te queda.</p>
+      <p>Trabajo solo con turno para dedicarle a cada persona el tiempo que necesita, y te explico cómo cuidar tu piercing después.</p>
+      <ul class="lista-fina">
+        <li><b>Asesoramiento previo</b> sobre la zona y la pieza</li>
+        <li><b>Adaptación a cada cuerpo</b>: la perforación se planifica según tu anatomía</li>
+        <li><b>Cuidados post-perforación</b> explicados paso a paso</li>
+        <li><b>Seguimiento y garantía</b>: te acompaño después de la perforación y te atiendo ante cualquier consulta</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="seguridad">
+  <div class="wrap par inv">
+    <img class="foto" src="seguridad.jpg?v=3" alt="Perforación terminada con joya de titanio" loading="lazy" width="1100" height="1100">
+    <div>
+      <h2>La seguridad es lo primero</h2>
+      <h3>Sin catéter. Solo agujas americanas.</h3>
+      <p>Uso agujas americanas, no catéter, y trabajo con bioseguridad en cada paso: mesa de trabajo preparada, material esterilizado y descartable.</p>
+      <p><b>¿Por qué no catéter?</b> El catéter está hecho para colocar vías en las venas, no para perforar: tiene una funda de plástico por la que después se pasa la joya. La aguja americana está pensada para el piercing: es hueca, de punta biselada muy fina, y la joya entra siguiendo a la aguja en un solo movimiento. Eso me da más control y precisión, y una perforación más prolija.</p>
+      <ul class="lista-fina">
+        <li><b>Agujas americanas</b> en todas las perforaciones</li>
+        <li><b>Material esterilizado</b> y mesa de trabajo preparada para cada turno</li>
+        <li><b>Joyería de titanio y acero quirúrgico</b></li>
+      </ul>
+      <div class="materiales"><figure><img src="material_agujas_americanas_2.webp" alt="Agujas americanas estériles" loading="lazy"><figcaption>Agujas americanas estériles</figcaption></figure><figure><img src="material_guantes_nitrilo_negros.webp" alt="Guantes de nitrilo" loading="lazy"><figcaption>Guantes de nitrilo</figcaption></figure><figure><img src="material_spray_y_gasas.webp" alt="Solución fisiológica y gasas" loading="lazy"><figcaption>Solución fisiológica y gasas</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="joyeria">
+  <div class="wrap">
+    <h2>Joyería</h2>
+    <h3>Titanio y acero quirúrgico</h3>
+    <p class="intro-cat">Estas son algunas de las piezas que uso. La joya se elige en el asesoramiento, según la zona y tu anatomía.</p>
+    <h4 class="sub-cat">Combinaciones</h4>
+    <div class="orejas-sil"><figure><img src="oreja_negra_plata_1.webp" alt="Brillo plata" loading="lazy"><figcaption>Brillo plata</figcaption></figure><figure><img src="oreja_negra_plata_5.webp" alt="Clásica" loading="lazy"><figcaption>Clásica</figcaption></figure><figure><img src="oreja_negra_plata_6.webp" alt="Delicada" loading="lazy"><figcaption>Delicada</figcaption></figure><figure><img src="oreja_negra_oro_1.webp" alt="Dorada con cristales" loading="lazy"><figcaption>Dorada con cristales</figcaption></figure><figure><img src="oreja_negra_oro_3.webp" alt="Dorada clásica" loading="lazy"><figcaption>Dorada clásica</figcaption></figure></div>
+    <h4 class="sub-cat">Básicos</h4>
+    <div class="cat"><figure><img src="basico_labret_bola.webp" alt="Labret con bola" loading="lazy"><figcaption>Labret con bola</figcaption></figure><figure><img src="basico_labret_disco.webp" alt="Labret con disco" loading="lazy"><figcaption>Labret con disco</figcaption></figure><figure><img src="basico_barbell_bolas.webp" alt="Barbell recto" loading="lazy"><figcaption>Barbell recto</figcaption></figure><figure><img src="basico_banana_bolas.webp" alt="Banana" loading="lazy"><figcaption>Banana</figcaption></figure><figure><img src="basico_ombligo_strass.webp" alt="Ombligo doble strass" loading="lazy"><figcaption>Ombligo doble strass</figcaption></figure><figure><img src="basico_septum_clicker.webp" alt="Clicker septum" loading="lazy"><figcaption>Clicker septum</figcaption></figure><figure><img src="basicos_oro_set.webp" alt="Clicker dorado" loading="lazy"><figcaption>Clicker dorado</figcaption></figure></div>
+    <h4 class="sub-cat">Con diseño</h4>
+    <div class="cat"><figure><img src="top_cristal_redondo.webp" alt="Top cristal redondo" loading="lazy"><figcaption>Top cristal redondo</figcaption></figure><figure><img src="top_trinity.webp" alt="Top trinity" loading="lazy"><figcaption>Top trinity</figcaption></figure><figure><img src="top_estrella.webp" alt="Top estrella" loading="lazy"><figcaption>Top estrella</figcaption></figure><figure><img src="top_flor_cristales.webp" alt="Top flor" loading="lazy"><figcaption>Top flor</figcaption></figure><figure><img src="top_corazon_cristal.webp" alt="Top corazón" loading="lazy"><figcaption>Top corazón</figcaption></figure><figure><img src="top_mariposa.webp" alt="Top mariposa" loading="lazy"><figcaption>Top mariposa</figcaption></figure><figure><img src="top_luna.webp" alt="Top luna" loading="lazy"><figcaption>Top luna</figcaption></figure><figure><img src="top_opalo.webp" alt="Top ópalo" loading="lazy"><figcaption>Top ópalo</figcaption></figure><figure><img src="top_cluster_aurora.webp" alt="Top cluster aurora" loading="lazy"><figcaption>Top cluster aurora</figcaption></figure><figure><img src="top_daga.webp" alt="Top daga" loading="lazy"><figcaption>Top daga</figcaption></figure><figure><img src="clicker_liso.webp" alt="Clicker liso" loading="lazy"><figcaption>Clicker liso</figcaption></figure><figure><img src="clicker_frontal_cristales.webp" alt="Clicker frontal con cristales" loading="lazy"><figcaption>Clicker frontal con cristales</figcaption></figure><figure><img src="clicker_doble_aro.webp" alt="Clicker doble aro" loading="lazy"><figcaption>Clicker doble aro</figcaption></figure><figure><img src="clicker_corona.webp" alt="Clicker corona" loading="lazy"><figcaption>Clicker corona</figcaption></figure><figure><img src="clicker_pinchos.webp" alt="Clicker con pinchos" loading="lazy"><figcaption>Clicker con pinchos</figcaption></figure><figure><img src="banana_cristales.webp" alt="Banana con cristales" loading="lazy"><figcaption>Banana con cristales</figcaption></figure><figure><img src="barra_industrial.webp" alt="Barra industrial" loading="lazy"><figcaption>Barra industrial</figcaption></figure></div>
+    <p class="nota">Las imágenes del catálogo son ilustrativas. Consultá disponibilidad, medidas y colores por WhatsApp.</p>
+  </div>
+</section>
+
+<section id="oreja">
+  <div class="wrap">
+    <h2>Mapa de la oreja</h2>
+    <h3>Tocá cada punto</h3>
+    <div class="mapa">
+      <div class="oreja">
+        <img src="oreja.jpg" alt="Oreja de perfil con los puntos de cada perforación" width="1100" height="1375" loading="lazy">
+        <svg viewBox="0 0 1100 1375" aria-hidden="true"><g id="linea-industrial"><line x1="530" y1="250" x2="745" y2="380"/><circle cx="530" cy="250" r="13"/><circle cx="745" cy="380" r="13"/></g></svg>
+        <div id="puntos"></div>
+      </div>
+      <div class="ficha" aria-live="polite">
+        <h4 id="f-nombre"></h4>
+        <p class="zona" id="f-zona"></p>
+        <p id="f-texto"></p>
+        <ul class="datos">
+          <li><span>Joya inicial</span><span id="f-joya"></span></li>
+          <li><span>Sensación</span><span id="f-dolor"></span></li>
+        </ul>
+        <p id="f-cuidado" style="color:var(--suave);font-size:15px"></p>
+        <div class="chips" id="chips"></div>
+        <p class="nota">Algunas perforaciones dependen de la forma de tu oreja; lo vemos juntos en el asesoramiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perforaciones">
+  <div class="wrap">
+    <h2>Perforaciones</h2>
+    <h3>Algunas de las que hago</h3>
+    <div class="menu">
+      <div><h4>Oreja</h4><ul><li>Lóbulo<span>Labret o argolla</span></li><li>Lóbulo superior<span>Labret</span></li><li>Helix<span>Labret o argolla</span></li><li>Tragus<span>Labret</span></li><li>Conch<span>Labret</span></li><li>Industrial<span>Barra recta</span></li></ul></div>
+      <div><h4>Rostro</h4><ul><li>Aleta nasal<span>Labret de rosca interna</span></li><li>Septum<span>Argolla o clicker</span></li><li>Labio<span>Labret</span></li></ul></div>
+      <div><h4>Cuerpo</h4><ul><li>Ombligo<span>Banana o doble strass</span></li><li>Microdermal<span>Base y top</span></li></ul></div>
+    </div>
+    <p class="nota">La joya se elige en el asesoramiento previo, según la zona y tu anatomía. Consultá precio, disponibilidad y otras perforaciones por WhatsApp.</p>
+  </div>
+</section>
+
+<section id="trabajos">
+  <div class="wrap">
+    <h3>Mi trabajo</h3>
+    <div class="galeria">
+      <img src="trabajo_01.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_02.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_03.jpg?v=3" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_04.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_05.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_06.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_07.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_08.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_09.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_10.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_11.jpg?v=3" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_12.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_13.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_14.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_15.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+      <img src="trabajo_16.jpg" alt="Trabajo de Haku Bodypiercing" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="curso" class="curso">
+  <div class="wrap par">
+    <div>
+      <h2>Curso de bodypiercing</h2>
+      <h3>Aprendé a perforar de forma profesional</h3>
+      <div class="modos"><span>Clases a domicilio</span><span>Presenciales y/o online</span></div>
+      <p>Clases particulares y grupales, teóricas y prácticas. Te enseño desde la bioseguridad y la preparación del espacio hasta la perforación, la angulación y la atención al cliente.</p>
+      <div class="botones" style="margin-top:24px">
+        <a class="btn btn-wa" href="https://wa.me/5492364604128?text=Hola%20Jere%2C%20quiero%20info%20del%20curso%20de%20bodypiercing" rel="noopener">Quiero info del curso</a>
+      </div>
+    </div>
+    <div>
+      <h2>Temario</h2>
+      <ul class="temario">
+        <li>Bioseguridad</li><li>Cuidado del estudio y materiales</li><li>Mesa de trabajo</li><li>Tipos de pinzas y de joyas</li><li>Marcas corporales</li>
+        <li>Perforación y angulaciones</li><li>Adaptación a cada cuerpo</li><li>Post-perforación</li><li>Atención al cliente</li><li>y más.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <h3>Antes de tu turno</h3>
+    <details><summary>¿Atendés sin turno?</summary><p>No. Trabajo solo con turno, así cada persona tiene su tiempo. Pedilo por WhatsApp.</p></details>
+    <details><summary>¿Usás catéter?</summary><p>No. Perforo solo con agujas americanas.</p></details>
+    <details><summary>¿De qué material son las joyas?</summary><p>Titanio y acero quirúrgico. La pieza la elegimos juntos en el asesoramiento previo.</p></details>
+    <details><summary>¿Cómo son las clases del curso?</summary><p>Particulares o grupales, teóricas y prácticas. Pueden ser a domicilio, presenciales y/o online.</p></details>
+    <details><summary>¿Dónde estás?</summary><p>En la Ciudad Autónoma de Buenos Aires. Escribime y coordinamos.</p></details>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <h3>Pedí tu turno</h3>
+    <p>236 460-4128 · Instagram <a href="https://www.instagram.com/coppola.jeremias" rel="noopener">@coppola.jeremias</a></p>
+    <div class="botones">
+      <a class="btn btn-wa" href="https://wa.me/5492364604128?text=Hola%20Jere%2C%20quiero%20consultar%20por%20un%20piercing" rel="noopener">Escribime por WhatsApp</a>
+      <a class="btn btn-lleno" href="tel:+542364604128">Llamar</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Haku Bodypiercing · Ciudad Autónoma de Buenos Aires · Fotos de trabajos propios.</footer>
+
+<script>
+(function(){
+  var C="Cartílago", L="Lóbulo";
+  var P=[
+   {id:"lobulo",n:"Lóbulo",x:380,y:905,z:L,j:"Labret o argolla",d:"Baja",
+    tx:"La clásica. Se hace en la parte blanda de abajo, donde no hay cartílago. Es la ideal para empezar.",
+    c:"Limpiala con solución fisiológica y no la gires: la joya se queda quieta mientras cicatriza."},
+   {id:"lobsup",n:"Lóbulo superior",x:470,y:848,z:L,j:"Labret",d:"Baja",
+    tx:"Una segunda o tercera perforación más arriba en el lóbulo. Ideal para armar una combinación con varias piezas a la vista.",
+    c:"Dejá espacio entre perforaciones para que cada una cicatrice tranquila."},
+   {id:"antitragus",n:"Antitragus",x:455,y:752,z:C,j:"Labret o barra curva",d:"Media-alta",
+    tx:"El relieve de cartílago justo arriba del lóbulo, frente al tragus. Necesita una oreja con ese relieve marcado.",
+    c:"Evitá dormir de ese lado y los auriculares internos al principio."},
+   {id:"tragus",n:"Tragus",x:362,y:662,z:C,j:"Labret",d:"Media",
+    tx:"La pestañita de cartílago que tapa la entrada del oído, del lado de la cara. Pieza chica, muy delicada.",
+    c:"Ojo con auriculares, barbijo y teléfono apoyado mientras cicatriza."},
+   {id:"conch",n:"Conch",x:525,y:625,z:C,j:"Labret",d:"Media",
+    tx:"En el centro de la oreja, la «concha». Luce mucho con un top con strass o un labret de diseño.",
+    c:"Mantené el pelo, gorros y productos lejos de la zona."},
+   {id:"snug",n:"Snug",x:615,y:660,z:C,j:"Barra curva",d:"Media-alta",
+    tx:"Atraviesa el pliegue interno (antihélix) en la parte media. Es de las más llamativas y depende mucho de tu anatomía.",
+    c:"No cambies la joya antes de tiempo."},
+   {id:"daith",n:"Daith",x:432,y:545,z:C,j:"Argolla o clicker",d:"Media",
+    tx:"El pliegue interno que nace arriba del oído (raíz del hélix). Se lleva con una argolla que abraza el pliegue.",
+    c:"Limpieza suave con solución fisiológica; no tirar de la argolla."},
+   {id:"rook",n:"Rook",x:480,y:425,z:C,j:"Barra curva",d:"Media-alta",
+    tx:"En el pliegue de arriba del antihélix, encima del daith. Necesita un pliegue bien formado.",
+    c:"Evitá golpes y presión; dormí del otro lado."},
+   {id:"flat",n:"Flat",x:645,y:440,z:C,j:"Labret",d:"Media",
+    tx:"En la zona plana de cartílago de la parte alta, entre el borde y el pliegue. Espacio ideal para tops con diseño.",
+    c:"Cuidado al peinarte y con el pelo atado tirante."},
+   {id:"forward",n:"Hélix frontal",x:455,y:315,z:C,j:"Labret",d:"Media",
+    tx:"Sobre el borde del hélix del lado de la cara (forward helix). Se puede hacer simple, doble o triple.",
+    c:"Atención con anteojos, gorros y vinchas mientras cicatriza."},
+   {id:"helix",n:"Hélix",x:765,y:500,z:C,j:"Labret o argolla",d:"Media",
+    tx:"El borde de cartílago de la parte de arriba de la oreja. De los más pedidos después del lóbulo.",
+    c:"No dormir apoyado del lado de la perforación; la almohada con un agujero en el medio ayuda."},
+   {id:"industrial",n:"Industrial",x:640,y:316,z:C+" (dos perforaciones)",j:"Barra recta",d:"Media-alta",
+    tx:"Dos perforaciones en el cartílago de arriba unidas por una sola barra recta. Se ve la línea que cruza la oreja.",
+    c:"Necesita una oreja con el ángulo justo; lo evaluamos antes."}
+  ];
+  var cont=document.getElementById("puntos"), chips=document.getElementById("chips"), lin=document.getElementById("linea-industrial");
+  function mostrar(id){
+    var p=P.filter(function(q){return q.id===id})[0]; if(!p) return;
+    document.getElementById("f-nombre").textContent=p.n;
+    document.getElementById("f-zona").textContent=p.z;
+    document.getElementById("f-texto").textContent=p.tx;
+    document.getElementById("f-joya").textContent=p.j;
+    document.getElementById("f-dolor").textContent=p.d;
+    document.getElementById("f-cuidado").textContent=p.c;
+    [].forEach.call(document.querySelectorAll("[data-p]"),function(b){b.classList.toggle("on",b.getAttribute("data-p")===id)});
+    lin.classList.toggle("on",id==="industrial");
+  }
+  P.forEach(function(p){
+    var b=document.createElement("button"); b.className="punto"; b.setAttribute("data-p",p.id);
+    b.setAttribute("aria-label",p.n); b.title=p.n;
+    b.style.left=(p.x/1100*100)+"%"; b.style.top=(p.y/1375*100)+"%";
+    b.addEventListener("click",function(){mostrar(p.id)}); cont.appendChild(b);
+    var c=document.createElement("button"); c.type="button"; c.textContent=p.n; c.setAttribute("data-p",p.id);
+    c.addEventListener("click",function(){mostrar(p.id)}); chips.appendChild(c);
+  });
+  mostrar("lobulo");
+})();
+</script>
+</body>
+</html>
