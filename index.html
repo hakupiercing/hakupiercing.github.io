@@ -640,6 +640,7 @@
   h2:has(+ h3),h2:has(+ h1){display:none}
   #info .it p,#info .it .firme,#info .it li,#info .it li b{color:#f1ede6}
   @media (max-width:600px){.carta-fila b{min-width:0;flex:1 1 auto;letter-spacing:.08em}.carta-fila i{display:none}.carta-fila a{flex:none}h1:not(.cromo):not(.h3d){font-size:22px;letter-spacing:.1em}h3,#info .it h3{font-size:17px;letter-spacing:.1em}.ficha h4{font-size:16px;letter-spacing:.1em}}
+  /* sin música hasta elegir el tema */ #b-musica,label:has(#intro-musica){display:none!important}
 </style>
 </head>
 <body>
@@ -652,7 +653,7 @@
     <div class="elegir">
       <p class="pregunta">¿Cómo querés ver la página?</p>
       <div class="temas"><button type="button" data-t="claro">Claro</button><button type="button" data-t="oscuro">Oscuro</button></div>
-      <label><input type="checkbox" id="intro-musica" checked> Entrar con música</label>
+      <label><input type="checkbox" id="intro-musica"> Entrar con música</label>
     </div>
   </div>
 </div>
