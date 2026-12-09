@@ -252,6 +252,11 @@
   .cat{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px}
   .cat figure,.orejas-sil figure,.materiales figure{margin:0;text-align:center}
   .cat img{width:100%;height:170px;object-fit:contain}
+  /* joyas con fondo de foto (de a una, pedido de Jere 09/12) */
+  .cat img.con-fondo{height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+  #giro .cara.con-fondo{padding:0;overflow:hidden;border-color:transparent}
+  #giro .cara:empty{border-color:transparent;background:transparent}
+  #giro .cara.con-fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .cat figcaption,.orejas-sil figcaption,.materiales figcaption{font-size:14px;margin-top:10px}
   .orejas-sil{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
   .orejas-sil img{width:100%;height:300px;object-fit:contain}
@@ -463,6 +468,15 @@
   .giro .puntos span.on{background:var(--tinta)}
   @media (max-width:820px){.giro .tablero{grid-template-columns:repeat(2,1fr);gap:10px}.giro .escena{top:64px}.giro .cara b{font-size:13px}.giro .cara{padding:8px 6px}.giro .carta{aspect-ratio:1/0.98}}
   html.quieto .giro .carta{transition:none}
+  .giro .nav-giro{display:flex;align-items:center;gap:14px}
+  .giro .nav-giro button{display:none}
+  @media (max-width:820px){
+    #giro .escena{position:relative;top:0}
+    #giro .carta{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    #giro .nav-giro button{display:block;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--tinta);font-size:18px;line-height:1;padding:0;cursor:pointer}
+    #giro .nav-giro button:disabled{opacity:.25;cursor:default}
+    #giro .pie{flex-direction:column-reverse;gap:10px;letter-spacing:.12em;font-size:11px}
+  }
   /* joyería: solo la joya, sin grupo, nombre ni medidas */
   #giro .cara i,#giro .cara b,#giro .cara small{display:none}
   #giro .cara img{height:88%}
@@ -534,6 +548,19 @@
   #info .t3{left:51%;top:47%;width:42%;height:44%;--r:-1.5deg;--r2:1.5deg}
   @media (max-width:820px){#info .t0{left:4%;top:6%;width:44%;height:56%}#info .t1{left:52%;top:4%;width:44%;height:42%}#info .t2{left:6%;top:66%;width:34%;height:30%}#info .t3{left:44%;top:50%;width:50%;height:46%}}
   html.quieto #info .tesela{transition:none}
+  /* celular: el bloque no se recorre con el scroll; se cambia con flechas (pedido de Jere 09/12) */
+  #info .info-nav{display:none}
+  @media (max-width:820px){
+    #info{height:auto}
+    #info .info-escena{position:relative;top:0;height:calc(100svh - 60px);min-height:640px;max-height:860px}
+    #info .ancla{top:0!important}
+    #info .info-nav{display:flex;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);align-items:center;gap:18px;z-index:4}
+    #info .info-nav button{width:42px;height:42px;border-radius:50%;border:1px solid #4a4540;background:transparent;color:#f1ede6;font-size:19px;line-height:1;cursor:pointer;padding:0}
+    #info .info-nav button:disabled{opacity:.22;cursor:default}
+    #info .info-nav .pts{display:flex;gap:10px}
+    #info .info-nav .pts span{width:7px;height:7px;border-radius:50%;background:#6c6761;cursor:pointer}
+    #info .info-nav .pts span.on{background:#8bd3cb}
+  }
 
   /* pantallas grandes: el catálogo y las muestras crecen */
   @media (min-width:1200px){
@@ -639,8 +666,11 @@
   /* dos partes por bloque, mismo color (pedido de Jere 08/12): sin el antetítulo de color, solo título y texto */
   h2:has(+ h3),h2:has(+ h1){display:none}
   #info .it p,#info .it .firme,#info .it li,#info .it li b{color:#f1ede6}
+  /* menos aire entre secciones: sin antetítulos sobraba espacio (pedido de Jere 09/12) */
+  section{padding:56px 0}
+  section > .wrap > :first-child:not([style*="none"]),section h2:has(+ h3) + h3{margin-top:0}
+  @media (max-width:600px){section{padding:38px 0}#contacto{padding:56px 0}}
   @media (max-width:600px){.carta-fila b{min-width:0;flex:1 1 auto;letter-spacing:.08em}.carta-fila i{display:none}.carta-fila a{flex:none}h1:not(.cromo):not(.h3d){font-size:22px;letter-spacing:.1em}h3,#info .it h3{font-size:17px;letter-spacing:.1em}.ficha h4{font-size:16px;letter-spacing:.1em}}
-  /* sin música hasta elegir el tema */ #b-musica,label:has(#intro-musica){display:none!important}
 </style>
 </head>
 <body>
@@ -653,12 +683,12 @@
     <div class="elegir">
       <p class="pregunta">¿Cómo querés ver la página?</p>
       <div class="temas"><button type="button" data-t="claro">Claro</button><button type="button" data-t="oscuro">Oscuro</button></div>
-      <label><input type="checkbox" id="intro-musica"> Entrar con música</label>
+      <label><input type="checkbox" id="intro-musica" checked> Entrar con música</label>
     </div>
   </div>
 </div>
 <div id="progreso"></div>
-<audio id="musica" src="audio/haku_musica.mp3" loop preload="none"></audio>
+<audio id="musica" src="haku_musica.mp3" loop preload="none"></audio>
 
 
 <div class="barra">
@@ -708,15 +738,15 @@
     <h4 class="sub-cat">Combinaciones</h4>
     <div class="orejas-sil"><figure><img src="oreja_negra_plata_1.webp" alt="Brillo plata" loading="lazy"><figcaption>Brillo plata</figcaption></figure><figure><img src="oreja_negra_plata_5.webp" alt="Clásica" loading="lazy"><figcaption>Clásica</figcaption></figure><figure><img src="oreja_negra_plata_6.webp" alt="Delicada" loading="lazy"><figcaption>Delicada</figcaption></figure><figure><img src="oreja_negra_oro_1.webp" alt="Dorada con cristales" loading="lazy"><figcaption>Dorada con cristales</figcaption></figure><figure><img src="oreja_negra_oro_3.webp" alt="Dorada clásica" loading="lazy"><figcaption>Dorada clásica</figcaption></figure></div>
     <h4 class="sub-cat">Básicos</h4>
-    <div class="cat"><figure><img src="basico_labret_bola.webp" alt="Labret con bola" loading="lazy"><figcaption>Labret con bola<small class="medida">1,2 mm (16G) · 6 a 10 mm</small></figcaption></figure><figure><img src="basico_labret_disco.webp" alt="Labret con disco" loading="lazy"><figcaption>Labret con disco<small class="medida">1,2 mm (16G) · 6 a 10 mm</small></figcaption></figure><figure><img src="basico_bases_labret.webp" alt="Bases de labret" loading="lazy"><figcaption>Bases de labret<small class="medida">1,2 o 1,6 mm · 4 a 12 mm</small></figcaption></figure><figure><img src="labret_strass_plano.webp" alt="Labret con strass plano" loading="lazy"><figcaption>Strass plano (inicial nariz)<small class="medida">1,0 o 1,2 mm · 6 a 8 mm</small></figcaption></figure><figure><img src="basico_nariz_labret_strass.webp" alt="Labret nariz con strass" loading="lazy"><figcaption>Labret nariz con strass<small class="medida">1,0 o 1,2 mm · 6 a 8 mm</small></figcaption></figure><figure><img src="basico_argolla_nostril.webp" alt="Argolla nostril" loading="lazy"><figcaption>Argolla nostril<small class="medida">0,8 o 1,0 mm · Ø 7 a 8 mm</small></figcaption></figure><figure><img src="basico_septum_clicker.webp" alt="Clicker septum" loading="lazy"><figcaption>Clicker septum<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure><figure><img src="basico_septum_cristales.webp" alt="Septum con cristales" loading="lazy"><figcaption>Septum con cristales<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure><figure><img src="basico_circular.webp" alt="Circular (herradura)" loading="lazy"><figcaption>Bull (circular)<small class="medida">1,2 o 1,6 mm · Ø 8 a 12 mm</small></figcaption></figure><figure><img src="basico_barbell_bolas.webp" alt="Barbell recto" loading="lazy"><figcaption>Barbell recto<small class="medida">1,6 mm (14G) · 12 a 16 mm</small></figcaption></figure><figure><img src="basico_barbell_pezon.webp" alt="Barbell pezón" loading="lazy"><figcaption>Barbell pezón<small class="medida">1,6 mm (14G) · 12 a 16 mm</small></figcaption></figure><figure><img src="basico_barbell_lengua.webp" alt="Barbell lengua" loading="lazy"><figcaption>Barbell lengua<small class="medida">1,6 mm (14G) · 16 a 19 mm al inicio</small></figcaption></figure><figure><img src="basico_bridge_barbell.webp" alt="Barbell bridge" loading="lazy"><figcaption>Barbell bridge<small class="medida">1,2 o 1,6 mm · 12 a 16 mm</small></figcaption></figure><figure><img src="basico_banana_bolas.webp" alt="Banana" loading="lazy"><figcaption>Banana<small class="medida">1,2 o 1,6 mm · 8 a 10 mm</small></figcaption></figure><figure><img src="basico_ombligo_strass.webp" alt="Ombligo doble strass" loading="lazy"><figcaption>Ombligo doble strass<small class="medida">1,6 mm (14G) · 10 mm</small></figcaption></figure><figure><img src="basico_ombligo_flotante.webp" alt="Ombligo flotante" loading="lazy"><figcaption>Ombligo flotante<small class="medida">1,6 mm (14G) · 10 mm</small></figcaption></figure><figure><img src="basicos_oro_set.webp" alt="Clicker dorado" loading="lazy"><figcaption>Clicker dorado<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure></div>
+    <div class="cat"><figure><img class="con-fondo" src="fondo_basico_labret_bola.webp" alt="Labret con bola" loading="lazy"><figcaption>Labret con bola<small class="medida">1,2 mm (16G) · 6 a 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_labret_disco.webp" alt="Labret con disco" loading="lazy"><figcaption>Labret con disco<small class="medida">1,2 mm (16G) · 6 a 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_bases_labret.webp" alt="Bases de labret" loading="lazy"><figcaption>Bases de labret<small class="medida">1,2 o 1,6 mm · 4 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_labret_strass_plano.webp" alt="Labret con strass plano" loading="lazy"><figcaption>Strass plano (inicial nariz)<small class="medida">1,0 o 1,2 mm · 6 a 8 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_nariz_labret_strass.webp" alt="Labret nariz con strass" loading="lazy"><figcaption>Labret nariz con strass<small class="medida">1,0 o 1,2 mm · 6 a 8 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_argolla_nostril.webp" alt="Argolla nostril" loading="lazy"><figcaption>Argolla nostril<small class="medida">0,8 o 1,0 mm · Ø 7 a 8 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_septum_clicker.webp" alt="Clicker septum" loading="lazy"><figcaption>Clicker septum<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_septum_cristales.webp" alt="Septum con cristales" loading="lazy"><figcaption>Septum con cristales<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_circular.webp" alt="Circular (herradura)" loading="lazy"><figcaption>Bull (circular)<small class="medida">1,2 o 1,6 mm · Ø 8 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_barbell_bolas.webp" alt="Barbell recto" loading="lazy"><figcaption>Barbell recto<small class="medida">1,6 mm (14G) · 12 a 16 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_barbell_pezon.webp" alt="Barbell pezón" loading="lazy"><figcaption>Barbell pezón<small class="medida">1,6 mm (14G) · 12 a 16 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_barbell_lengua.webp" alt="Barbell lengua" loading="lazy"><figcaption>Barbell lengua<small class="medida">1,6 mm (14G) · 16 a 19 mm al inicio</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_bridge_barbell.webp" alt="Barbell bridge" loading="lazy"><figcaption>Barbell bridge<small class="medida">1,2 o 1,6 mm · 12 a 16 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_banana_bolas.webp" alt="Banana" loading="lazy"><figcaption>Banana<small class="medida">1,2 o 1,6 mm · 8 a 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_ombligo_strass.webp" alt="Ombligo doble strass" loading="lazy"><figcaption>Ombligo doble strass<small class="medida">1,6 mm (14G) · 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basico_ombligo_flotante.webp" alt="Ombligo flotante" loading="lazy"><figcaption>Ombligo flotante<small class="medida">1,6 mm (14G) · 10 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_basicos_oro_set.webp" alt="Clicker dorado" loading="lazy"><figcaption>Clicker dorado<small class="medida">1,2 mm (16G) · Ø 8 a 10 mm</small></figcaption></figure></div>
     <h4 class="sub-cat">Ópalos</h4>
-    <div class="cat"><figure><img src="labret_opalo_blanco.webp" alt="Labret ópalo blanco" loading="lazy"><figcaption>Labret ópalo blanco<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img src="labret_opalo_rosa.webp" alt="Labret ópalo rosa" loading="lazy"><figcaption>Labret ópalo rosa<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img src="labret_opalo_violeta.webp" alt="Labret ópalo violeta" loading="lazy"><figcaption>Labret ópalo violeta<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img src="labret_opalo_azul.webp" alt="Labret ópalo azul" loading="lazy"><figcaption>Labret ópalo azul<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img src="tops_opalo_sueltos.webp" alt="Tops de ópalo sueltos" loading="lazy"><figcaption>Tops de ópalo sueltos<small class="medida">para base de 1,2 mm · 2,5 o 3 mm</small></figcaption></figure><figure><img src="tops_disco_plano_opalo.webp" alt="Tops disco plano de ópalo" loading="lazy"><figcaption>Tops disco plano de ópalo<small class="medida">1,6 mm · 3 o 5 mm</small></figcaption></figure><figure><img src="base_labret_raiz.webp" alt="Base de labret (raíz)" loading="lazy"><figcaption>Base de labret (raíz)<small class="medida">1,2 mm · 4, 6, 8 o 10 mm</small></figcaption></figure></div>
+    <div class="cat"><figure><img class="con-fondo" src="fondo_labret_opalo_blanco.webp" alt="Labret ópalo blanco" loading="lazy"><figcaption>Labret ópalo blanco<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_labret_opalo_rosa.webp" alt="Labret ópalo rosa" loading="lazy"><figcaption>Labret ópalo rosa<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_labret_opalo_violeta.webp" alt="Labret ópalo violeta" loading="lazy"><figcaption>Labret ópalo violeta<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_labret_opalo_azul.webp" alt="Labret ópalo azul" loading="lazy"><figcaption>Labret ópalo azul<small class="medida">1,2 mm · 5 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_tops_opalo_sueltos.webp" alt="Tops de ópalo sueltos" loading="lazy"><figcaption>Tops de ópalo sueltos<small class="medida">para base de 1,2 mm · 2,5 o 3 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_tops_disco_plano_opalo.webp" alt="Tops disco plano de ópalo" loading="lazy"><figcaption>Tops disco plano de ópalo<small class="medida">1,6 mm · 3 o 5 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_base_labret_raiz.webp" alt="Base de labret (raíz)" loading="lazy"><figcaption>Base de labret (raíz)<small class="medida">1,2 mm · 4, 6, 8 o 10 mm</small></figcaption></figure></div>
     <h4 class="sub-cat">Septum y sin fin</h4>
-    <div class="cat"><figure><img src="septum_3_medidas.webp" alt="Septum clicker" loading="lazy"><figcaption>Septum clicker<small class="medida">1,2 mm · Ø 8, 10 o 12 mm</small></figcaption></figure><figure><img src="sin_fin_4_medidas.webp" alt="Sin fin (clicker) · solo recambio" loading="lazy"><figcaption>Sin fin (clicker) · solo recambio<small class="medida">1,2 mm · Ø 6, 8, 10 o 12 mm</small></figcaption></figure></div>
+    <div class="cat"><figure><img class="con-fondo" src="fondo_septum_3_medidas.webp" alt="Septum clicker" loading="lazy"><figcaption>Septum clicker<small class="medida">1,2 mm · Ø 8, 10 o 12 mm</small></figcaption></figure></div>
     <h4 class="sub-cat">Industrial y ceja</h4>
-    <div class="cat"><figure><img src="industriales_3_largos.webp" alt="Industrial con bolas" loading="lazy"><figcaption>Industrial con bolas<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img src="industrial_pinches.webp" alt="Industrial con pinches" loading="lazy"><figcaption>Industrial con pinches<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img src="industrial_opalo.webp" alt="Industrial con ópalo" loading="lazy"><figcaption>Industrial con ópalo<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img src="ceja_pinches.webp" alt="Ceja con pinches" loading="lazy"><figcaption>Ceja con pinches<small class="medida">1,2 mm · 6 a 12 mm</small></figcaption></figure><figure><img src="ceja_variedad.webp" alt="Ceja: bolas o pinches" loading="lazy"><figcaption>Ceja: bolas o pinches<small class="medida">1,2 mm · 6 a 12 mm</small></figcaption></figure></div>
+    <div class="cat"><figure><img class="con-fondo" src="fondo_industriales_3_largos.webp" alt="Industrial con bolas" loading="lazy"><figcaption>Industrial con bolas<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_industrial_pinches.webp" alt="Industrial con pinches" loading="lazy"><figcaption>Industrial con pinches<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_industrial_opalo.webp" alt="Industrial con ópalo" loading="lazy"><figcaption>Industrial con ópalo<small class="medida">1,6 mm (14G) · 30 a 40 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_ceja_pinches.webp" alt="Ceja con pinches" loading="lazy"><figcaption>Ceja con pinches<small class="medida">1,2 mm · 6 a 12 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_ceja_variedad.webp" alt="Ceja: bolas o pinches" loading="lazy"><figcaption>Ceja: bolas o pinches<small class="medida">1,2 mm · 6 a 12 mm</small></figcaption></figure></div>
     <h4 class="sub-cat">Con diseño</h4>
-    <div class="cat"><figure><img src="top_cristal_redondo.webp" alt="Top cristal redondo" loading="lazy"><figcaption>Top cristal redondo</figcaption></figure><figure><img src="top_trinity.webp" alt="Top trinity" loading="lazy"><figcaption>Top trinity</figcaption></figure><figure><img src="top_estrella.webp" alt="Top estrella" loading="lazy"><figcaption>Top estrella</figcaption></figure><figure><img src="top_flor_cristales.webp" alt="Top flor" loading="lazy"><figcaption>Top flor</figcaption></figure><figure><img src="top_corazon_cristal.webp" alt="Top corazón" loading="lazy"><figcaption>Top corazón</figcaption></figure><figure><img src="top_mariposa.webp" alt="Top mariposa" loading="lazy"><figcaption>Top mariposa</figcaption></figure><figure><img src="top_luna.webp" alt="Top luna" loading="lazy"><figcaption>Top luna</figcaption></figure><figure><img src="top_opalo.webp" alt="Top ópalo" loading="lazy"><figcaption>Top ópalo</figcaption></figure><figure><img src="top_cluster_aurora.webp" alt="Top cluster aurora" loading="lazy"><figcaption>Top cluster aurora</figcaption></figure><figure><img src="top_daga.webp" alt="Top daga" loading="lazy"><figcaption>Top daga</figcaption></figure><figure><img src="clicker_liso.webp" alt="Clicker liso" loading="lazy"><figcaption>Clicker liso</figcaption></figure><figure><img src="clicker_frontal_cristales.webp" alt="Clicker frontal con cristales" loading="lazy"><figcaption>Clicker frontal con cristales</figcaption></figure><figure><img src="clicker_doble_aro.webp" alt="Clicker doble aro" loading="lazy"><figcaption>Clicker doble aro</figcaption></figure><figure><img src="clicker_corona.webp" alt="Clicker corona" loading="lazy"><figcaption>Clicker corona</figcaption></figure><figure><img src="clicker_pinchos.webp" alt="Clicker con pinchos" loading="lazy"><figcaption>Clicker con pinchos</figcaption></figure><figure><img src="banana_cristales.webp" alt="Banana con cristales" loading="lazy"><figcaption>Banana con cristales</figcaption></figure><figure><img src="barra_industrial.webp" alt="Barra industrial" loading="lazy"><figcaption>Barra industrial</figcaption></figure></div>
+    <div class="cat"><figure><img class="con-fondo" src="fondo_top_cristal_redondo.webp" alt="Top cristal redondo" loading="lazy"><figcaption>Top cristal redondo</figcaption></figure><figure><img class="con-fondo" src="fondo_top_trinity.webp" alt="Top trinity" loading="lazy"><figcaption>Top trinity</figcaption></figure><figure><img class="con-fondo" src="fondo_top_estrella.webp" alt="Top estrella" loading="lazy"><figcaption>Top estrella</figcaption></figure><figure><img class="con-fondo" src="fondo_top_flor_cristales.webp" alt="Top flor" loading="lazy"><figcaption>Top flor</figcaption></figure><figure><img class="con-fondo" src="fondo_top_corazon_cristal.webp" alt="Top corazón" loading="lazy"><figcaption>Top corazón</figcaption></figure><figure><img class="con-fondo" src="fondo_top_mariposa.webp" alt="Top mariposa" loading="lazy"><figcaption>Top mariposa</figcaption></figure><figure><img class="con-fondo" src="fondo_top_luna.webp" alt="Top luna" loading="lazy"><figcaption>Top luna</figcaption></figure><figure><img class="con-fondo" src="fondo_top_marquise.webp" alt="Top marquise" loading="lazy"><figcaption>Top marquise<small class="medida">para base de 1,2 mm · 5 colores</small></figcaption></figure><figure><img class="con-fondo" src="fondo_top_rayo.webp" alt="Top rayo" loading="lazy"><figcaption>Top rayo<small class="medida">para base de 1,2 mm</small></figcaption></figure><figure><img class="con-fondo" src="fondo_top_opalo.webp" alt="Top ópalo" loading="lazy"><figcaption>Top ópalo</figcaption></figure><figure><img class="con-fondo" src="fondo_top_cluster_aurora.webp" alt="Top cluster aurora" loading="lazy"><figcaption>Top cluster aurora</figcaption></figure><figure><img class="con-fondo" src="fondo_top_daga.webp" alt="Top daga" loading="lazy"><figcaption>Top daga</figcaption></figure><figure><img class="con-fondo" src="fondo_clicker_liso.webp" alt="Clicker liso" loading="lazy"><figcaption>Clicker liso</figcaption></figure><figure><img class="con-fondo" src="fondo_clicker_frontal_cristales.webp" alt="Clicker frontal con cristales" loading="lazy"><figcaption>Clicker frontal con cristales</figcaption></figure><figure><img class="con-fondo" src="fondo_clicker_doble_aro.webp" alt="Clicker doble aro" loading="lazy"><figcaption>Clicker doble aro</figcaption></figure><figure><img class="con-fondo" src="fondo_clicker_corona.webp" alt="Clicker corona" loading="lazy"><figcaption>Clicker corona</figcaption></figure><figure><img class="con-fondo" src="fondo_clicker_pinchos.webp" alt="Clicker con pinchos" loading="lazy"><figcaption>Clicker con pinchos</figcaption></figure><figure><img class="con-fondo" src="fondo_banana_cristales.webp" alt="Banana con cristales" loading="lazy"><figcaption>Banana con cristales</figcaption></figure><figure><img class="con-fondo" src="fondo_barra_industrial.webp" alt="Barra industrial" loading="lazy"><figcaption>Barra industrial</figcaption></figure></div>
     <p class="nota">Las imágenes del catálogo son ilustrativas. Consultá disponibilidad, medidas y colores por WhatsApp.</p>
   </div>
 </section>
@@ -1130,7 +1160,7 @@ function joyasMini(id, lista, pierc){
     var grupo=h?h.firstChild.textContent.trim():"";
     [].forEach.call(f.querySelectorAll("figure"),function(fig){var im=fig.querySelector("img"), cap=fig.querySelector("figcaption"), med=cap&&cap.querySelector("small");
       var nom=cap?cap.childNodes[0].textContent.trim():im.alt;
-      items.push({src:im.getAttribute("src"),alt:im.alt,nom:nom,med:med?med.textContent:"",g:grupo})});
+      items.push({src:im.getAttribute("src"),alt:im.alt,nom:nom,med:med?med.textContent:"",g:grupo,f:im.classList.contains("con-fondo")})});
   });
   // armar el escenario en lugar de la primera fila; las filas originales se ocultan (quedan en el código)
   var N=8, vueltas=Math.ceil(items.length/N);
@@ -1141,24 +1171,36 @@ function joyasMini(id, lista, pierc){
   filas.forEach(function(f){f.style.display="none"; var h=f.previousElementSibling; while(h&&!(h.classList&&h.classList.contains("sub-cat"))) h=h.previousElementSibling; if(h) h.style.display="none"});
   var tab=giro.querySelector(".tablero"), pts=giro.querySelector(".puntos"), txt=document.getElementById("giro-txt");
   for(var v=0;v<vueltas;v++){pts.appendChild(document.createElement("span"))}
-  function cara(it,clase){return '<div class="cara '+clase+'">'+(it?'<i>'+it.g+'</i><img src="'+it.src+'" alt="'+it.alt+'"><b>'+it.nom+'</b><small>'+it.med+'</small>':'')+'</div>'}
+  function cara(it,clase){return '<div class="cara '+clase+(it&&it.f?' con-fondo':'')+'">'+(it?'<i>'+it.g+'</i><img src="'+it.src+'" alt="'+it.alt+'"><b>'+it.nom+'</b><small>'+it.med+'</small>':'')+'</div>'}
   var cartas=[];
   for(var i=0;i<N;i++){var c=document.createElement("div");c.className="carta";c.dataset.v=0;c.innerHTML=cara(items[i],"frente")+cara(null,"atras");tab.appendChild(c);cartas.push(c)}
   var actual=0;
+  var movil=matchMedia("(max-width:820px)");
+  function voltear(c,i,w){ if(+c.dataset.v===w) return;
+    var it=(w*N+i)<items.length?items[w*N+i]:null; var oculta=c.classList.contains("vuelta")?c.querySelector(".frente"):c.querySelector(".atras");
+    oculta.outerHTML=cara(it,oculta.classList.contains("frente")?"frente":"atras");
+    c.classList.toggle("vuelta"); c.dataset.v=w; }
+  function rotulo(v){ txt.textContent=movil.matches?"Tocá una joya para girarla":(v*N+1)+"–"+Math.min((v+1)*N,items.length)+" de "+items.length+" piezas"; }
   function poner(v){ if(v===actual) return; actual=v;
-    cartas.forEach(function(c,i){ setTimeout(function(){
-      var w=actual; if(+c.dataset.v===w) return;
-      var it=items[(w*N+i)%items.length]; var oculta=c.classList.contains("vuelta")?c.querySelector(".frente"):c.querySelector(".atras");
-      oculta.outerHTML=cara(it,oculta.classList.contains("frente")?"frente":"atras");
-      c.classList.toggle("vuelta"); c.dataset.v=w; }, i*70); });
+    cartas.forEach(function(c,i){ setTimeout(function(){ voltear(c,i,actual); }, i*70); });
     [].forEach.call(pts.children,function(p,k){p.className=k===v?"on":""});
     for(var q=0;q<N;q++){var it2=items[((v+1)*N+q)%items.length]; if(it2){var im2=new Image(); im2.src=it2.src;}}
-    txt.textContent=(v*N+1)+"–"+Math.min((v+1)*N,items.length)+" de "+items.length+" piezas";
+    rotulo(v); if(bAnt){bAnt.disabled=v===0; bSig.disabled=v===vueltas-1;}
   }
-  txt.textContent="1–"+Math.min(N,items.length)+" de "+items.length+" piezas"; pts.children[0].className="on";
+  /* celular: sin tramo de scroll; se toca cada joya para girarla o se pasan todas con las flechas (pedido de Jere 09/12) */
+  var bAnt=null,bSig=null;
+  var navG=document.createElement("span"); navG.className="nav-giro";
+  navG.innerHTML='<button type="button" class="ant" aria-label="Anteriores">&#8592;</button><button type="button" class="sig" aria-label="Siguientes">&#8594;</button>';
+  pts.parentNode.insertBefore(navG,pts); navG.insertBefore(pts,navG.lastChild);
+  bAnt=navG.querySelector(".ant"); bSig=navG.querySelector(".sig");
+  bAnt.onclick=function(){poner(Math.max(0,actual-1))}; bSig.onclick=function(){poner(Math.min(vueltas-1,actual+1))};
+  bAnt.disabled=true;
+  cartas.forEach(function(c,i){ c.addEventListener("click",function(){ if(!movil.matches) return;
+    var w=(+c.dataset.v+1)%vueltas; for(var t=0;t<vueltas&&(w*N+i)>=items.length;t++) w=(w+1)%vueltas; voltear(c,i,w); }); });
+  rotulo(0); pts.children[0].className="on";
   var raiz=document.documentElement;
-  function alto(){ giro.style.height=(raiz.classList.contains("quieto")? "auto" : (giro.querySelector(".escena").offsetHeight + (vueltas-1)*innerHeight*1.15)+"px") }
-  function mover(){ var r=giro.getBoundingClientRect(), total=giro.offsetHeight-giro.querySelector(".escena").offsetHeight; if(total<=0) return;
+  function alto(){ rotulo(actual); giro.style.height=(raiz.classList.contains("quieto")||movil.matches? "auto" : (giro.querySelector(".escena").offsetHeight + (vueltas-1)*innerHeight*1.15)+"px") }
+  function mover(){ if(movil.matches) return; var r=giro.getBoundingClientRect(), total=giro.offsetHeight-giro.querySelector(".escena").offsetHeight; if(total<=0) return;
     var p=Math.max(0,Math.min(0.999,(84-r.top)/total)); poner(Math.floor(p*vueltas)); }
   // con Menos movimiento: sin tramo fijo; se pasa de vuelta con los puntos
   pts.addEventListener("click",function(e){var k=[].indexOf.call(pts.children,e.target); if(k>=0) poner(k)});
@@ -1178,8 +1220,10 @@ function joyasMini(id, lista, pierc){
     vis.forEach(function(v){ var i=+v.dataset.i; v.classList.remove("sale"); if(i===prev){v.classList.remove("on");v.classList.add("sale")} else if(i!==k) v.classList.remove("on"); });
     vis.forEach(function(v){ if(+v.dataset.i===k){ v.classList.remove("sale"); void v.offsetWidth; v.classList.add("on"); } });
     txt.forEach(function(t,i){t.classList.toggle("on",i===k)}); }
-  function mover(){ var r=S.getBoundingClientRect(), tot=S.offsetHeight-(innerHeight-72); var p=(72-r.top)/(tot>0?tot:1); p=Math.max(0,Math.min(1,p));
+  var movil=matchMedia("(max-width:820px)");
+  function mover(){ if(movil.matches) return; var r=S.getBoundingClientRect(), tot=S.offsetHeight-(innerHeight-72); var p=(72-r.top)/(tot>0?tot:1); p=Math.max(0,Math.min(1,p));
     barra.firstChild.style.height=(p*100)+"%"; poner(Math.max(0,Math.min(n-1,Math.floor(p*n*0.999)))); }
+  S.addEventListener("paso",function(e){poner(e.detail)});
   addEventListener("scroll",mover,{passive:true}); addEventListener("resize",mover); mover();
 })();
 </script>
@@ -1207,9 +1251,35 @@ function joyasMini(id, lista, pierc){
     tes.forEach(function(t,i){ setTimeout(function(){ var w=actual; if(+t.dataset.v===w) return;
       var oc=t.classList.contains("vuelta")?t.querySelector(".frente"):t.querySelector(".atras"); oc.innerHTML=img(SETS[w][i]);
       t.classList.toggle("vuelta"); t.dataset.v=w; }, retrasos[i]+Math.random()*180); }); }
-  function mover(){ var r=S.getBoundingClientRect(), tot=S.offsetHeight-(innerHeight-72); var p=(72-r.top)/(tot>0?tot:1); p=Math.max(0,Math.min(1,p));
+  var movil=matchMedia("(max-width:820px)");
+  function mover(){ if(movil.matches) return; var r=S.getBoundingClientRect(), tot=S.offsetHeight-(innerHeight-72); var p=(72-r.top)/(tot>0?tot:1); p=Math.max(0,Math.min(1,p));
     poner(Math.max(0,Math.min(SETS.length-1,Math.floor(p*SETS.length*0.999)))); }
+  S.addEventListener("paso",function(e){poner(e.detail)});
   addEventListener("scroll",mover,{passive:true}); mover();
+})();
+</script>
+<script>
+(function(){
+  /* en celular, «Mi forma de trabajar» avanza con flechas o deslizando de costado, no con el scroll (pedido de Jere 09/12) */
+  var S=document.getElementById("info"); if(!S) return;
+  var movil=matchMedia("(max-width:820px)"), n=S.querySelectorAll(".it").length, k=0;
+  var ids=[].map.call(S.querySelectorAll(".ancla"),function(a){return a.id});
+  var nav=document.createElement("div"); nav.className="info-nav";
+  var pts=""; for(var i=0;i<n;i++) pts+='<span></span>';
+  nav.innerHTML='<button type="button" class="ant" aria-label="Anterior">&#8592;</button><div class="pts">'+pts+'</div><button type="button" class="sig" aria-label="Siguiente">&#8594;</button>';
+  S.querySelector(".info-txt").appendChild(nav);
+  var bA=nav.querySelector(".ant"), bS=nav.querySelector(".sig"), dots=nav.querySelectorAll(".pts span");
+  function ir(j){ k=Math.max(0,Math.min(n-1,j)); S.dispatchEvent(new CustomEvent("paso",{detail:k}));
+    bA.disabled=k===0; bS.disabled=k===n-1; [].forEach.call(dots,function(d,i){d.className=i===k?"on":""}); }
+  bA.onclick=function(){ir(k-1)}; bS.onclick=function(){ir(k+1)};
+  [].forEach.call(dots,function(d,i){d.onclick=function(){ir(i)}});
+  var x0=null,y0=0, esc=S.querySelector(".info-escena");
+  esc.addEventListener("touchstart",function(e){if(!movil.matches) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY},{passive:true});
+  esc.addEventListener("touchend",function(e){if(x0===null) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3) ir(k+(dx<0?1:-1)); },{passive:true});
+  /* los enlaces del menú (#seguridad, #materiales…) abren su paso */
+  function porHash(){ if(!movil.matches) return; var j=ids.indexOf(location.hash.slice(1)); if(j>=0) ir(j); }
+  addEventListener("hashchange",porHash); ir(0); porHash();
 })();
 </script>
 <script>
